@@ -79,7 +79,7 @@ def build_page(key: str, p: str, bot: commands.Bot, color: discord.Color) -> dis
             f"Add these after `{p}gstart <duration> <winners>`\n{LINE}\n"
             f"`--prize <text>` — **required**, what you're giving away\n"
             f"`--role @Role` — role needed to enter\n"
-            f"`--bonus \"@Role=3, VIP=2\"` — {E.BONUS} extra entries per role\n"
+            f"`--bonus @Role=3, @VIP=2` — {E.BONUS} extra entries per role\n"
             f"`--age <days>` — minimum account age\n"
             f"`--joined <days>` — minimum time in the server\n"
             f"`--channel #chan` — post in another channel\n"

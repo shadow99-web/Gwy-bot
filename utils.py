@@ -96,21 +96,28 @@ def resolve_role(guild: discord.Guild, text: str) -> Optional[discord.Role]:
     return discord.utils.find(lambda r: r.name.lower() == name, guild.roles)
 
 
+_QUOTES = "\"'“”‘’` "
+
+
 def parse_bonus(guild: discord.Guild, text: str) -> dict[int, int]:
     """'@Booster=3, VIP=2' -> {role_id: extra_entries}."""
     out: dict[int, int] = {}
     for part in re.split(r"[,\n]+", text):
-        part = part.strip()
+        part = part.strip(_QUOTES)
         if not part:
             continue
         if "=" not in part:
-            raise ValueError(f"`{part}` – use the format `role=entries`.")
+            raise ValueError(f"`{part}` – use the format `@Role=3`.")
         role_txt, amount = part.rsplit("=", 1)
+        role_txt, amount = role_txt.strip(_QUOTES), amount.strip(_QUOTES)
         role = resolve_role(guild, role_txt)
         if role is None:
-            raise ValueError(f"Role not found: `{role_txt.strip()}`")
-        amount = amount.strip()
-        if not amount.isdigit() or not 1 <= int(amount) <= 100:
+            raise ValueError(f"Role not found: `{role_txt}`. Mention the role (@Role) or use its ID.")
+        if not amount.isdigit():
+            if "--" in amount:
+                raise ValueError("Put a **space** before `--prize` (and before every other option).")
+            raise ValueError("Bonus entries must be a number, e.g. `@Role=3`.")
+        if not 1 <= int(amount) <= 100:
             raise ValueError(f"Bonus for {role.name} must be between 1 and 100.")
         out[role.id] = int(amount)
     return out

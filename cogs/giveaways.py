@@ -20,7 +20,7 @@ log = logging.getLogger("giveaway.cog")
 class GiveawayFlags(commands.FlagConverter, prefix="--", delimiter=" ", case_insensitive=True):
     prize: str = commands.flag(description="What you're giving away")
     role: Optional[discord.Role] = commands.flag(default=None, description="Role required to enter")
-    bonus: Optional[str] = commands.flag(default=None, description='Bonus entries, e.g. "@Booster=3, VIP=2"')
+    bonus: Optional[str] = commands.flag(default=None, description="Bonus entries, e.g. @Booster=3, @VIP=2")
     age: int = commands.flag(default=0, description="Minimum account age in days")
     joined: int = commands.flag(default=0, description="Minimum days in this server")
     channel: Optional[discord.TextChannel] = commands.flag(default=None, description="Channel to post in")
