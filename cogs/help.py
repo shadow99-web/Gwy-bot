@@ -167,7 +167,7 @@ class HelpView(OwnerOnlyView):
         self.bot, self.owner_id, self.prefix, self.color = bot, owner_id, prefix, color
         self.message: Optional[discord.Message] = None
         self.select = discord.ui.Select(
-            placeholder=" Choose a category…",
+            placeholder="Choose a category…",
             options=[
                 discord.SelectOption(label=label, value=key, description=desc, emoji=_e(emoji))
                 for key, label, desc, emoji in CATEGORIES
@@ -181,7 +181,7 @@ class HelpView(OwnerOnlyView):
         await interaction.response.edit_message(
             embed=build_page(key, self.prefix, self.bot, self.color), view=self)
 
-    @discord.ui.button(label="Home", emoji=_e(E.GIVEAWAY), style=discord.ButtonStyle.primary)
+    @discord.ui.button(label="Home", style=discord.ButtonStyle.primary)
     async def home(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.edit_message(
             embed=build_page("home", self.prefix, self.bot, self.color), view=self)
