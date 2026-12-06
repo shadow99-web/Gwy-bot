@@ -32,7 +32,7 @@ def build_page(key: str, p: str, bot: commands.Bot, color: discord.Color) -> dis
         emb.set_thumbnail(url=bot.user.display_avatar.url)
 
     if key == "home":
-        emb.title = f"⚡ Zippy — Giveaways at lightning speed"
+        emb.title = f" Zippy — Giveaways at lightning speed"
         emb.description = (
             f"{E.GIVEAWAY} Start, manage and reroll giveaways in seconds, "
             f"with role requirements, bonus entries, images & GIFs.\n{LINE}"
@@ -47,13 +47,13 @@ def build_page(key: str, p: str, bot: commands.Bot, color: discord.Color) -> dis
         )
         emb.add_field(name=f"{E.BAN} Bans", value=f"`{p}gban user add`\n`{p}gban user show`\n`{p}reset gban`")
         emb.add_field(
-            name="✨ Quick start",
+            name=" > Quick start",
             value=f"```{p}gstart 1h 1 --prize Discord Nitro```",
             inline=False,
         )
-        emb.add_field(name="🌐 Servers", value=str(len(bot.guilds)))
-        emb.add_field(name="📡 Ping", value=f"{round(bot.latency * 1000)} ms")
-        emb.add_field(name="🔑 Prefix", value=f"`{p}` or `/`")
+        emb.add_field(name=" **Servers** ", value=str(len(bot.guilds)))
+        emb.add_field(name=" **Ping** ", value=f"{round(bot.latency * 1000)} ms")
+        emb.add_field(name=" **Prefix** ", value=f"`{p}` or `/`")
         emb.set_footer(text="Pick a category below  •  Use help <command> for details")
 
     elif key == "hosting":
@@ -140,14 +140,14 @@ def build_page(key: str, p: str, bot: commands.Bot, color: discord.Color) -> dis
             f"{E.BONUS} **Bonus entries**\n"
             f"Each bonus role adds extra entries, so more roles = better odds."
         )
-        emb.set_footer(text="Zippy ⚡ good luck!")
+        emb.set_footer(text="Zippy !! good luck!")
 
     return emb
 
 
 def build_command_help(cmd: commands.Command, p: str, color: discord.Color) -> discord.Embed:
     emb = discord.Embed(
-        title=f"⚡ {p}{cmd.qualified_name}",
+        title=f" {p}{cmd.qualified_name}",
         description=(cmd.description or cmd.help or "No description.").split("\n")[0],
         color=color,
     )
@@ -167,7 +167,7 @@ class HelpView(OwnerOnlyView):
         self.bot, self.owner_id, self.prefix, self.color = bot, owner_id, prefix, color
         self.message: Optional[discord.Message] = None
         self.select = discord.ui.Select(
-            placeholder="⚡ Choose a category…",
+            placeholder=" Choose a category…",
             options=[
                 discord.SelectOption(label=label, value=key, description=desc, emoji=_e(emoji))
                 for key, label, desc, emoji in CATEGORIES
