@@ -18,15 +18,15 @@ class NotGiveawayManager(commands.CheckFailure):
 
 # ── embeds ─────────────────────────────────────────────────────
 def ok(text: str) -> discord.Embed:
-    return discord.Embed(description=f"{E.SUCCESS} {text}", color=0x57F287)
+    return discord.Embed(description=f"{E.SUCCESS}{text}", color=0x57F287)
 
 
 def err(text: str) -> discord.Embed:
-    return discord.Embed(description=f"{E.ERROR} {text}", color=0xED4245)
+    return discord.Embed(description=f"{E.ERROR}{text}", color=0xED4245)
 
 
 def warn(text: str) -> discord.Embed:
-    return discord.Embed(description=f"{E.WARNING} {text}", color=0xFEE75C)
+    return discord.Embed(description=f"{E.WARNING}{text}", color=0xFEE75C)
 
 
 def info(text: str, title: Optional[str] = None) -> discord.Embed:

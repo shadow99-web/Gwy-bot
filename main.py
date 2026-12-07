@@ -27,7 +27,7 @@ class GiveawayBot(commands.Bot):
             case_insensitive=True,
             help_command=None,
             allowed_mentions=discord.AllowedMentions(everyone=False, roles=False, users=True),
-            activity=discord.Activity(type=discord.ActivityType.watching, name="giveaways 🎉"),
+            activity=discord.Activity(type=discord.ActivityType.watching, name="giveaways"),
         )
         self.db = Database(config.DB_PATH)
         self.gm = GiveawayManager(self)

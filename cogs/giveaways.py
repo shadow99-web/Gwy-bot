@@ -266,7 +266,7 @@ class Giveaways(commands.Cog):
         if not gws:
             return await ctx.send(embed=info("No active giveaways right now."), ephemeral=True)
         lines = [f"`#{g.id}` **{g.prize}** — ends {ts(g.end_time)} • <#{g.channel_id}> • [jump]({g.jump_url})" for g in gws]
-        pages = paginate(lines, per_page=8, title=f"{E.GIVEAWAY} Active giveaways")
+        pages = paginate(lines, per_page=8, title=f"{E.GIVEAWAY}Active giveaways")
         await send_pages(ctx, ctx.author.id, pages)
 
 

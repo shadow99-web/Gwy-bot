@@ -39,7 +39,7 @@ class Settings(commands.Cog):
             f"`{p}gban user add/remove/show` • `{p}reset gban`\n\n"
             f"**Example**\n`{p}gstart 1d12h 2 --prize Discord Nitro --role @Member --bonus @Booster=3, @VIP=2 --age 30`"
         )
-        await ctx.send(embed=info(text, title=f"{E.GIVEAWAY} Giveaway bot"))
+        await ctx.send(embed=info(text, title=f"{E.GIVEAWAY}Giveaway bot"))
 
     @giveaway.command(name="config", description="View and change giveaway settings")
     @commands.has_permissions(manage_guild=True)
@@ -54,7 +54,7 @@ class Settings(commands.Cog):
         s = await self.bot.db.get_settings(ctx.guild.id)
         role = ctx.guild.get_role(s["manager_role_id"]) if s["manager_role_id"] else None
         await ctx.send(embed=info(
-            f"{E.ROLE} Manager role: {role.mention if role else '`not set`'}\n"
+            f"{E.ROLE}Manager role: {role.mention if role else '`not set`'}\n"
             f"Use `{ctx.clean_prefix}gmanager role set <role>` or `... reset`.",
         ), ephemeral=True)
 
@@ -84,7 +84,7 @@ class Settings(commands.Cog):
         s = await self.bot.db.get_settings(ctx.guild.id)
         role = ctx.guild.get_role(s["ping_role_id"]) if s["ping_role_id"] else None
         await ctx.send(embed=info(
-            f"{E.PING} Ping role: {role.mention if role else '`not set`'}\n"
+            f"{E.PING}Ping role: {role.mention if role else '`not set`'}\n"
             f"Use `{ctx.clean_prefix}gping role set <role>` or `... reset`.",
         ), ephemeral=True)
 
@@ -130,7 +130,7 @@ class Settings(commands.Cog):
         removed = await db.remove_user_active_entries(ctx.guild.id, user.id)
         self.bot.gm.dirty.update(removed)
         extra = f" Removed from **{len(removed)}** active giveaway(s)." if removed else ""
-        await ctx.send(embed=ok(f"{E.BAN} {user.mention} is now banned from giveaways.{extra}"),
+        await ctx.send(embed=ok(f"{E.BAN}{user.mention} is now banned from giveaways.{extra}"),
                        allowed_mentions=discord.AllowedMentions.none())
 
     @gban_user.command(name="remove", description="Let a user enter giveaways again")
@@ -154,7 +154,7 @@ class Settings(commands.Cog):
         for i, b in enumerate(bans, 1):
             reason = f" — {b['reason']}" if b["reason"] else ""
             lines.append(f"`{i}.` <@{b['user_id']}> (`{b['user_id']}`){reason}\n└ by <@{b['banned_by']}> {ts(b['banned_at'])}")
-        pages = paginate(lines, per_page=8, title=f"{E.BAN} Giveaway bans ({len(bans)})")
+        pages = paginate(lines, per_page=8, title=f"{E.BAN}Giveaway bans ({len(bans)})")
         await send_pages(ctx, ctx.author.id, pages, allowed_mentions=discord.AllowedMentions.none())
 
     # ── reset gban ─────────────────────────────────────────────

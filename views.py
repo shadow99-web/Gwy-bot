@@ -10,7 +10,7 @@ from utils import err, info, ok, paginate, parse_duration, warn
 
 
 def _e(value: str) -> Optional[str]:
-    return value or None
+    return str(value) or None
 
 
 # ── small helpers ──────────────────────────────────────────────
@@ -95,11 +95,11 @@ class EnterView(discord.ui.View):
         count = await db.count_entries(g.id)
         entered = await db.has_entry(g.id, interaction.user.id)
         member = interaction.user if isinstance(interaction.user, discord.Member) else None
-        lines = [f"{E.PARTICIPANTS} **Total participants:** {count}"]
+        lines = [f"{E.PARTICIPANTS}**Total participants:** {count}"]
         if entered and member:
-            lines.append(f"{E.SUCCESS} You're entered with **{gm.weight(g, member)}** entr{'y' if gm.weight(g, member) == 1 else 'ies'}.")
+            lines.append(f"{E.SUCCESS}You're entered with **{gm.weight(g, member)}** entr{'y' if gm.weight(g, member) == 1 else 'ies'}.")
         else:
-            lines.append(f"{E.ERROR} You haven't entered yet.")
+            lines.append(f"{E.ERROR}You haven't entered yet.")
         await interaction.response.send_message(embed=info("\n".join(lines)), ephemeral=True)
 
 
@@ -309,7 +309,7 @@ class ManageView(OwnerOnlyView):
         if not uids:
             return await interaction.response.send_message(embed=err("No entries yet."), ephemeral=True)
         lines = [f"`{i}.` <@{u}>" for i, u in enumerate(uids, 1)]
-        pages = paginate(lines, per_page=20, title=f"{E.PARTICIPANTS} Entries ({len(uids)})")
+        pages = paginate(lines, per_page=20, title=f"{E.PARTICIPANTS}Entries ({len(uids)})")
         await send_pages(interaction, interaction.user.id, pages, ephemeral=True)
 
     @discord.ui.button(label="Cancel giveaway", emoji=_e(E.DELETE), style=discord.ButtonStyle.danger, row=1)

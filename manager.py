@@ -35,13 +35,13 @@ class GiveawayManager:
     def requirement_lines(g: Giveaway) -> list[str]:
         r, lines = g.requirements, []
         if r.get("role_id"):
-            lines.append(f"{E.ROLE} Must have <@&{r['role_id']}>")
+            lines.append(f"{E.ROLE}Must have <@&{r['role_id']}>")
         if r.get("age"):
-            lines.append(f"{E.TIME} Account older than **{r['age']}** day(s)")
+            lines.append(f"{E.TIME}Account older than **{r['age']}** day(s)")
         if r.get("joined"):
-            lines.append(f"{E.TIME} In the server for **{r['joined']}** day(s)")
+            lines.append(f"{E.TIME}In the server for **{r['joined']}** day(s)")
         for rid, n in r.get("bonus", {}).items():
-            lines.append(f"{E.BONUS} <@&{rid}> — **+{n}** entries")
+            lines.append(f"{E.BONUS}<@&{rid}> — **+{n}** entries")
         return lines
 
     def build_embed(self, g: Giveaway, entries: int, color: discord.Color) -> discord.Embed:
@@ -52,32 +52,32 @@ class GiveawayManager:
 
         if g.status == "active":
             lines += [
-                f"{E.TIME} **Ends:** {ts(g.end_time, 'R')} ({ts(g.end_time, 'f')})",
-                f"{E.HOST} **Hosted by:** <@{g.host_id}>",
-                f"{E.WINNER} **Winners:** {g.winner_count}",
-                f"{E.PARTICIPANTS} **Entries:** {entries}",
+                f"{E.TIME}**Ends:** {ts(g.end_time, 'R')} ({ts(g.end_time, 'f')})",
+                f"{E.HOST}**Hosted by:** <@{g.host_id}>",
+                f"{E.WINNER}**Winners:** {g.winner_count}",
+                f"{E.PARTICIPANTS}**Entries:** {entries}",
             ]
             footer = f"Giveaway ID: {g.id} • Ends"
         elif g.status == "ended":
             winners = ", ".join(f"<@{u}>" for u in g.winners) or "No valid participants"
             lines += [
-                f"{E.WINNER} **Winner(s):** {winners}",
-                f"{E.HOST} **Hosted by:** <@{g.host_id}>",
-                f"{E.PARTICIPANTS} **Entries:** {entries}",
-                f"{E.TIME} **Ended:** {ts(g.end_time, 'R')}",
+                f"{E.WINNER}**Winner(s):** {winners}",
+                f"{E.HOST}**Hosted by:** <@{g.host_id}>",
+                f"{E.PARTICIPANTS}**Entries:** {entries}",
+                f"{E.TIME}**Ended:** {ts(g.end_time, 'R')}",
             ]
             footer = f"Giveaway ID: {g.id} • Ended"
         else:
-            lines += [f"{E.ERROR} This giveaway was cancelled.", f"{E.HOST} **Hosted by:** <@{g.host_id}>"]
+            lines += [f"{E.ERROR}This giveaway was cancelled.", f"{E.HOST}**Hosted by:** <@{g.host_id}>"]
             footer = f"Giveaway ID: {g.id} • Cancelled"
 
         emb = discord.Embed(
-            title=f"{E.GIVEAWAY} {g.prize}", description="\n".join(lines),
+            title=f"{E.GIVEAWAY}{g.prize}", description="\n".join(lines),
             color=color, timestamp=end_dt,
         )
         req = self.requirement_lines(g)
         if req and g.status == "active":
-            emb.add_field(name=f"{E.REQUIREMENTS} Requirements", value="\n".join(req), inline=False)
+            emb.add_field(name=f"{E.REQUIREMENTS}Requirements", value="\n".join(req), inline=False)
         if g.image:
             emb.set_image(url=g.image)
         emb.set_footer(text=footer)
@@ -85,37 +85,37 @@ class GiveawayManager:
 
     async def panel_embed(self, g: Giveaway) -> discord.Embed:
         entries = await self.db.count_entries(g.id)
-        status = {"active": f"{E.SUCCESS} Active", "ended": f"{E.END} Ended", "cancelled": f"{E.ERROR} Cancelled"}[g.status]
+        status = {"active": f"{E.SUCCESS}Active", "ended": f"{E.END}Ended", "cancelled": f"{E.ERROR}Cancelled"}[g.status]
         emb = discord.Embed(
-            title=f"{E.SETTINGS} Manage giveaway #{g.id}",
+            title=f"{E.SETTINGS}Manage giveaway #{g.id}",
             description=f"**{g.prize}**\n[Jump to giveaway]({g.jump_url})",
             color=await self.color(g.guild_id),
         )
         emb.add_field(name="Status", value=status)
-        emb.add_field(name=f"{E.TIME} Ends", value=ts(g.end_time, "R"))
-        emb.add_field(name=f"{E.WINNER} Winners", value=str(g.winner_count))
-        emb.add_field(name=f"{E.PARTICIPANTS} Entries", value=str(entries))
-        emb.add_field(name=f"{E.HOST} Host", value=f"<@{g.host_id}>")
-        emb.add_field(name=f"{E.CHANNEL} Channel", value=f"<#{g.channel_id}>")
+        emb.add_field(name=f"{E.TIME}Ends", value=ts(g.end_time, "R"))
+        emb.add_field(name=f"{E.WINNER}Winners", value=str(g.winner_count))
+        emb.add_field(name=f"{E.PARTICIPANTS}Entries", value=str(entries))
+        emb.add_field(name=f"{E.HOST}Host", value=f"<@{g.host_id}>")
+        emb.add_field(name=f"{E.CHANNEL}Channel", value=f"<#{g.channel_id}>")
         if g.winners:
             emb.add_field(name="Winners so far", value=", ".join(f"<@{u}>" for u in g.winners)[:1000], inline=False)
         req = self.requirement_lines(g)
         if req:
-            emb.add_field(name=f"{E.REQUIREMENTS} Requirements", value="\n".join(req), inline=False)
+            emb.add_field(name=f"{E.REQUIREMENTS}Requirements", value="\n".join(req), inline=False)
         return emb
 
     async def config_embed(self, guild: discord.Guild, s: dict) -> discord.Embed:
         mgr = f"<@&{s['manager_role_id']}>" if s["manager_role_id"] else "Not set (Manage Server only)"
         ping = f"<@&{s['ping_role_id']}>" if s["ping_role_id"] else "Not set"
         color = f"#{s['embed_color']:06X}" if s["embed_color"] is not None else "Default"
-        emb = discord.Embed(title=f"{E.SETTINGS} Giveaway settings", color=await self.color(guild.id))
-        emb.add_field(name=f"{E.ROLE} Manager role", value=mgr)
-        emb.add_field(name=f"{E.PING} Ping role", value=ping)
+        emb = discord.Embed(title=f"{E.SETTINGS}Giveaway settings", color=await self.color(guild.id))
+        emb.add_field(name=f"{E.ROLE}Manager role", value=mgr)
+        emb.add_field(name=f"{E.PING}Ping role", value=ping)
         emb.add_field(name="Embed colour", value=color)
-        emb.add_field(name="DM winners", value=f"{E.ON} On" if s["dm_winners"] else f"{E.OFF} Off")
-        emb.add_field(name="Ping on start", value=f"{E.ON} On" if s["ping_on_start"] else f"{E.OFF} Off")
-        emb.add_field(name=f"{E.BAN} Banned users", value=str(await self.db.count_bans(guild.id)))
-        emb.add_field(name=f"{E.GIVEAWAY} Active giveaways", value=str(await self.db.count_active(guild.id)))
+        emb.add_field(name="DM winners", value=f"{E.ON}On" if s["dm_winners"] else f"{E.OFF}Off")
+        emb.add_field(name="Ping on start", value=f"{E.ON}On" if s["ping_on_start"] else f"{E.OFF}Off")
+        emb.add_field(name=f"{E.BAN}Banned users", value=str(await self.db.count_bans(guild.id)))
+        emb.add_field(name=f"{E.GIVEAWAY}Active giveaways", value=str(await self.db.count_active(guild.id)))
         return emb
 
     # ── eligibility ────────────────────────────────────────────
@@ -218,9 +218,9 @@ class GiveawayManager:
 
         if g.winners:
             mentions = ", ".join(f"<@{u}>" for u in g.winners)
-            content = f"{E.GIVEAWAY} Congratulations {mentions}! You won **{g.prize}**!"
+            content = f"{E.GIVEAWAY}Congratulations {mentions}! You won **{g.prize}**!"
         else:
-            content = f"{E.WARNING} Not enough valid participants for **{g.prize}** — no winners."
+            content = f"{E.WARNING}Not enough valid participants for **{g.prize}** — no winners."
         await self._announce(msg, channel, content, g)
         return msg
 
@@ -244,7 +244,7 @@ class GiveawayManager:
             if user is None:
                 continue
             emb = discord.Embed(
-                title=f"{E.GIVEAWAY} You won!",
+                title=f"{E.GIVEAWAY}You won!",
                 description=f"You won **{g.prize}** in **{guild.name}**!\nContact <@{g.host_id}> to claim it.",
                 color=discord.Color.gold(),
             )
@@ -288,7 +288,7 @@ class GiveawayManager:
         channel, msg = await self._get_message(g)
         if msg:
             mentions = ", ".join(f"<@{u}>" for u in new)
-            await self._announce(msg, channel, f"{E.REROLL} New winner(s): {mentions}! You won **{g.prize}**!", g)
+            await self._announce(msg, channel, f"{E.REROLL}New winner(s): {mentions}! You won **{g.prize}**!", g)
         await self._dm_winners(g, new)
         return new
 
